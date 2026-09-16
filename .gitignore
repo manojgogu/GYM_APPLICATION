@@ -1,0 +1,43 @@
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+
+# --- Node / frontend ---
+node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+
+# --- Java / backend ---
+backend/target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/maven-wrapper.jar
+
+# --- Test / coverage ---
+coverage/
+*.coverage.*
+
+# --- Logs ---
+logs/
+*.log
+
+# --- Secrets (never commit) ---
+.env
+.env.*
+!.env.example
+
+# --- Database dumps ---
+*.sql.bak
+*.dump

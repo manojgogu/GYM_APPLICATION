@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/gym_management}
+    username: ${DATABASE_USERNAME:postgres}
+    password: ${DATABASE_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+app:
+  jwt:
+    # Dev-only default. Override via JWT_SECRET env var in production.
+    secret: ${JWT_SECRET:dev-secret-key-change-me-in-production-0123456789abcdef}
+    access-token-expiration-ms: ${JWT_ACCESS_EXPIRATION_MS:900000}   # 15 minutes
+    refresh-token-expiration-ms: ${JWT_REFRESH_EXPIRATION_MS:604800000} # 7 days
+  seeding:
+    enabled: ${SEED_DEMO_DATA:true}
+    admin-email: ${SEED_ADMIN_EMAIL:admin@gym.com}
+    admin-password: ${SEED_ADMIN_PASSWORD:Admin@123}

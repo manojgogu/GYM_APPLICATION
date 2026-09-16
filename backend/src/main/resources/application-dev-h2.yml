@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:gym_management;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    open-in-view: false
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:dev-secret-key-change-me-in-production-0123456789abcdef}
+    access-token-expiration-ms: ${JWT_ACCESS_EXPIRATION_MS:900000}
+    refresh-token-expiration-ms: ${JWT_REFRESH_EXPIRATION_MS:604800000}
+  seeding:
+    enabled: ${SEED_DEMO_DATA:true}
+    admin-email: ${SEED_ADMIN_EMAIL:admin@gym.com}
+    admin-password: ${SEED_ADMIN_PASSWORD:Admin@123}

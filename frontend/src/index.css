@@ -1,0 +1,208 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+  body {
+    @apply bg-night-950 text-slate-800;
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  }
+  ::selection {
+    @apply bg-brand-500/30 text-slate-900;
+  }
+}
+
+/* ---------- 3D helpers ---------- */
+.perspective-800 { perspective: 800px; }
+.perspective-1000 { perspective: 1000px; }
+.perspective-1200 { perspective: 1200px; }
+.preserve-3d { transform-style: preserve-3d; }
+.backface-hidden { backface-visibility: hidden; }
+
+/* ---------- Specialty gradients / text ---------- */
+.text-gradient {
+  background: linear-gradient(120deg, #60a5fa 0%, #a78bfa 40%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.bg-gym {
+  background-image: linear-gradient(135deg, #3f6ef0 0%, #8b5cf6 45%, #22d3ee 100%);
+  background-size: 180% 180%;
+  animation: gradient-x 6s ease infinite;
+}
+
+.bg-gym-soft {
+  background-image: linear-gradient(
+    135deg,
+    rgba(63, 110, 240, 0.16) 0%,
+    rgba(139, 92, 246, 0.16) 45%,
+    rgba(34, 211, 238, 0.16) 100%
+  );
+}
+
+/* ---------- Glass / panels ---------- */
+.glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+.glass-dark {
+  background: rgba(15, 17, 34, 0.55);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+.card3d {
+  position: relative;
+  border-radius: 1rem;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.card3d::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.85),
+    rgba(255, 255, 255, 0.5),
+    rgba(255, 255, 255, 0.75)
+  );
+  box-shadow:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.7),
+    0 24px 48px -12px rgb(5 6 15 / 0.35);
+  transition: box-shadow 0.4s ease;
+  z-index: 0;
+}
+
+.card3d > * {
+  position: relative;
+  z-index: 1;
+}
+
+.card3d::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent, rgb(63 110 240 / 0.6), rgb(34 211 238 / 0.6), transparent);
+  z-index: 2;
+}
+
+/* ---------- Aurora scene ---------- */
+.aurora-scene {
+  position: relative;
+  overflow: hidden;
+  background-color: #05060f;
+  background-image: radial-gradient(1200px 800px at 76% -12%, #1b1e42 0%, #0a0b1a 45%, #05060f 100%);
+}
+
+.aurora-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  will-change: transform;
+}
+
+.mesh-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, black 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, black 40%, transparent 100%);
+}
+
+.float-ring {
+  position: absolute;
+  border: 1px solid rgb(99 102 241 / 0.25);
+  border-radius: 9999px;
+  transform-style: preserve-3d;
+}
+
+/* ---------- Shine sweep on buttons ---------- */
+.shine-sweep {
+  position: relative;
+  overflow: hidden;
+}
+.shine-sweep::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 55%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
+  transform: translateX(-150%) skewX(-20deg);
+  animation: shine 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ---------- Elevation / hover lift in 3D ---------- */
+.raise-3d {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+.raise-3d:hover {
+  transform: translateY(-4px) scale(1.018);
+  box-shadow: 0 24px 48px -12px rgb(5 6 15 / 0.4);
+}
+
+@layer components {
+  .form-input {
+    @apply w-full rounded-xl border border-slate-200 bg-white/85 px-3 py-2 text-sm text-slate-800
+      placeholder-slate-400 shadow-sm outline-none transition
+      focus:border-brand-400 focus:ring-2 focus:ring-brand-200/60 focus:shadow-glow
+      disabled:bg-slate-50 disabled:text-slate-500;
+  }
+  .form-label {
+    @apply mb-1.5 block text-sm font-medium text-slate-700;
+  }
+  .table-scroll {
+    @apply overflow-x-auto rounded-xl border border-slate-200/80 bg-white/80 shadow-card backdrop-blur;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-slate-300/70;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  .scrollbar-dark::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+  }
+  .scrollbar-dark::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-white/15;
+  }
+  .scrollbar-dark::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+}
+
+/* ---------- Recharts dark tooltip ---------- */
+.recharts-tooltip-wrapper {
+  outline: none;
+}
+.recharts-default-tooltip {
+  @apply rounded-xl !important;
+}

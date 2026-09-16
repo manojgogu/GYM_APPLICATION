@@ -1,0 +1,42 @@
+name: Deploy
+
+# Optional deployment workflow. Configures and runs the backend on a server.
+# Requires these repository secrets:
+#   DEPLOY_HOST, DEPLOY_USER, DEPLOY_KEY (SSH private key), DEPLOY_PATH
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'backend/**'
+
+jobs:
+  deploy:
+    name: Deploy backend to server
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build JAR
+        run: mvn --batch-mode package -DskipTests
+        working-directory: backend
+      - name: Copy JAR to server
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_KEY }}
+          source: 'backend/target/gym-management.jar'
+          target: ${{ secrets.DEPLOY_PATH }}
+      - name: Restart service
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_KEY }}
+          script: |
+            sudo systemctl restart gym-backend || true
