@@ -91,6 +91,15 @@ remote API instead, create `frontend/.env`:
 VITE_API_BASE_URL=https://api.example.com
 ```
 
+### Enable workout video analysis
+
+The form analyzer samples seven frames in the browser and sends those still images to the backend;
+the full video stays on the device. To enable the OpenAI vision service, set `OPENAI_API_KEY` and
+`AI_ANALYSIS_ENABLED=true` in the backend process environment. Set
+`AI_ANALYSIS_PUBLIC_ENABLED=true` only for local FitSync demo use because FitSync's sign-in is stored
+in the browser and is not connected to backend JWT authentication. In `frontend/.env`, set
+`VITE_AI_ANALYZER_ENABLED=true`, then restart both servers. The server keeps the OpenAI key private.
+
 ## Scripts
 
 | Command          | Where    | Purpose                          |
